@@ -1,6 +1,5 @@
 [
 {
-  "aetherCommand": "aether --bind 127.0.0.1:10819 --protocol masque --scan balanced --ip v4 --masque-sni grok.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.199.233:443 --quick-reconnect --upstream socks5://127.0.0.1:10822",
   "dns": {
     "disableFallbackIfMatch": true,
     "enableParallelQuery": false,
@@ -156,15 +155,6 @@
         "routeOnly": false
       },
       "tag": "tun"
-    },
-    {
-      "listen": "127.0.0.1",
-      "port": 10822,
-      "protocol": "mixed",
-      "settings": {
-        "udp": true
-      },
-      "tag": "secondary-socks"
     }
   ],
   "log": {
@@ -178,45 +168,29 @@
       },
       "protocol": "vless",
       "settings": {
-        "address": "2a01:e5c0:7355::2",
+        "address": "162.159.36.1",
         "encryption": "none",
+        "flow": "",
         "id": "17f2196f-2055-4166-8bcf-694ead45eedc",
-        "port": 2098
+        "port": 8443
       },
       "streamSettings": {
-        "network": "xhttp",
-        "realitySettings": {
+        "network": "ws",
+        "security": "tls",
+        "sockopt": {
+          "dialMode": "Decoy222.auto.chatgpt.com"
+        },
+        "tlsSettings": {
           "allowInsecure": false,
           "fingerprint": "chrome",
-          "publicKey": "4hNe5INp9A9MnX1UHrjLwQpA6pL1V7M5EOHWOO63ATQ",
-          "serverName": "www.nazhumi.com"
+          "serverName": "maintained-remaining-revenues-baskets.trycloudflare.com"
         },
-        "security": "reality",
-        "sockopt": {
-          "dialerProxy": "proxy-proxy-1"
-        },
-        "xhttpSettings": {
-          "host": "",
-          "mode": "auto",
-          "path": "/"
+        "wsSettings": {
+          "host": "maintained-remaining-revenues-baskets.trycloudflare.com",
+          "path": "/vless-argo?ed=2560"
         }
       },
       "tag": "proxy"
-    },
-    {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
-      },
-      "protocol": "socks",
-      "settings": {
-        "address": "127.0.0.1",
-        "port": 10819
-      },
-      "streamSettings": {
-        "network": "tcp"
-      },
-      "tag": "proxy-proxy-1"
     },
     {
       "protocol": "freedom",
@@ -232,10 +206,6 @@
         "userLevel": 12
       },
       "tag": "dns-out"
-    },
-    {
-      "protocol": "freedom",
-      "tag": "exit-node"
     }
   ],
   "policy": {
@@ -255,17 +225,10 @@
       "statsOutboundDownlink": true
     }
   },
-  "remarks": "sv1",
+  "remarks": "1",
   "routing": {
     "domainStrategy": "AsIs",
     "rules": [
-      {
-        "inboundTag": [
-          "secondary-socks"
-        ],
-        "outboundTag": "exit-node",
-        "type": "field"
-      },
       {
         "inboundTag": [
           "tun"
@@ -350,7 +313,6 @@
   "stats": {}
 },
 {
-  "aetherCommand": "aether --bind 127.0.0.1:10819 --protocol masque --scan balanced --ip v4 --masque-sni elsevier.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.199.73:443 --quick-reconnect --upstream socks5://127.0.0.1:10822",
   "dns": {
     "disableFallbackIfMatch": true,
     "enableParallelQuery": false,
@@ -506,15 +468,6 @@
         "routeOnly": false
       },
       "tag": "tun"
-    },
-    {
-      "listen": "127.0.0.1",
-      "port": 10822,
-      "protocol": "mixed",
-      "settings": {
-        "udp": true
-      },
-      "tag": "secondary-socks"
     }
   ],
   "log": {
@@ -528,45 +481,29 @@
       },
       "protocol": "vless",
       "settings": {
-        "address": "2a01:e5c0:7355::2",
+        "address": "162.159.46.1",
         "encryption": "none",
+        "flow": "",
         "id": "17f2196f-2055-4166-8bcf-694ead45eedc",
-        "port": 2098
+        "port": 8443
       },
       "streamSettings": {
-        "network": "xhttp",
-        "realitySettings": {
+        "network": "ws",
+        "security": "tls",
+        "sockopt": {
+          "dialMode": "Decoy222.auto.chatgpt.com"
+        },
+        "tlsSettings": {
           "allowInsecure": false,
           "fingerprint": "chrome",
-          "publicKey": "4hNe5INp9A9MnX1UHrjLwQpA6pL1V7M5EOHWOO63ATQ",
-          "serverName": "www.nazhumi.com"
+          "serverName": "maintained-remaining-revenues-baskets.trycloudflare.com"
         },
-        "security": "reality",
-        "sockopt": {
-          "dialerProxy": "proxy-proxy-1"
-        },
-        "xhttpSettings": {
-          "host": "",
-          "mode": "auto",
-          "path": "/"
+        "wsSettings": {
+          "host": "maintained-remaining-revenues-baskets.trycloudflare.com",
+          "path": "/vless-argo?ed=2560"
         }
       },
       "tag": "proxy"
-    },
-    {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
-      },
-      "protocol": "socks",
-      "settings": {
-        "address": "127.0.0.1",
-        "port": 10819
-      },
-      "streamSettings": {
-        "network": "tcp"
-      },
-      "tag": "proxy-proxy-1"
     },
     {
       "protocol": "freedom",
@@ -582,10 +519,6 @@
         "userLevel": 12
       },
       "tag": "dns-out"
-    },
-    {
-      "protocol": "freedom",
-      "tag": "exit-node"
     }
   ],
   "policy": {
@@ -605,17 +538,10 @@
       "statsOutboundDownlink": true
     }
   },
-  "remarks": "sv2",
+  "remarks": "2",
   "routing": {
     "domainStrategy": "AsIs",
     "rules": [
-      {
-        "inboundTag": [
-          "secondary-socks"
-        ],
-        "outboundTag": "exit-node",
-        "type": "field"
-      },
       {
         "inboundTag": [
           "tun"
@@ -700,7 +626,6 @@
   "stats": {}
 },
 {
-  "aetherCommand": "aether --bind 127.0.0.1:10819 --protocol masque --scan balanced --ip v4 --masque-sni chess.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.199.137:443 --quick-reconnect --upstream socks5://127.0.0.1:10822",
   "dns": {
     "disableFallbackIfMatch": true,
     "enableParallelQuery": false,
@@ -856,15 +781,6 @@
         "routeOnly": false
       },
       "tag": "tun"
-    },
-    {
-      "listen": "127.0.0.1",
-      "port": 10822,
-      "protocol": "mixed",
-      "settings": {
-        "udp": true
-      },
-      "tag": "secondary-socks"
     }
   ],
   "log": {
@@ -878,45 +794,29 @@
       },
       "protocol": "vless",
       "settings": {
-        "address": "2a01:e5c0:7355::2",
+        "address": "162.159.229.194",
         "encryption": "none",
+        "flow": "",
         "id": "17f2196f-2055-4166-8bcf-694ead45eedc",
-        "port": 2098
+        "port": 8443
       },
       "streamSettings": {
-        "network": "xhttp",
-        "realitySettings": {
+        "network": "ws",
+        "security": "tls",
+        "sockopt": {
+          "dialMode": "Decoy222.auto.chatgpt.com"
+        },
+        "tlsSettings": {
           "allowInsecure": false,
           "fingerprint": "chrome",
-          "publicKey": "4hNe5INp9A9MnX1UHrjLwQpA6pL1V7M5EOHWOO63ATQ",
-          "serverName": "www.nazhumi.com"
+          "serverName": "maintained-remaining-revenues-baskets.trycloudflare.com"
         },
-        "security": "reality",
-        "sockopt": {
-          "dialerProxy": "proxy-proxy-1"
-        },
-        "xhttpSettings": {
-          "host": "",
-          "mode": "auto",
-          "path": "/"
+        "wsSettings": {
+          "host": "maintained-remaining-revenues-baskets.trycloudflare.com",
+          "path": "/vless-argo?ed=2560"
         }
       },
       "tag": "proxy"
-    },
-    {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
-      },
-      "protocol": "socks",
-      "settings": {
-        "address": "127.0.0.1",
-        "port": 10819
-      },
-      "streamSettings": {
-        "network": "tcp"
-      },
-      "tag": "proxy-proxy-1"
     },
     {
       "protocol": "freedom",
@@ -932,10 +832,6 @@
         "userLevel": 12
       },
       "tag": "dns-out"
-    },
-    {
-      "protocol": "freedom",
-      "tag": "exit-node"
     }
   ],
   "policy": {
@@ -955,17 +851,10 @@
       "statsOutboundDownlink": true
     }
   },
-  "remarks": "sv3",
+  "remarks": "3",
   "routing": {
     "domainStrategy": "AsIs",
     "rules": [
-      {
-        "inboundTag": [
-          "secondary-socks"
-        ],
-        "outboundTag": "exit-node",
-        "type": "field"
-      },
       {
         "inboundTag": [
           "tun"
@@ -1050,7 +939,6 @@
   "stats": {}
 },
 {
-  "aetherCommand": "aether --bind 127.0.0.1:10819 --protocol masque --scan balanced --ip v4 --masque-sni cloudflareinsights.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.198.74:443 --quick-reconnect --upstream socks5://127.0.0.1:10822",
   "dns": {
     "disableFallbackIfMatch": true,
     "enableParallelQuery": false,
@@ -1206,15 +1094,6 @@
         "routeOnly": false
       },
       "tag": "tun"
-    },
-    {
-      "listen": "127.0.0.1",
-      "port": 10822,
-      "protocol": "mixed",
-      "settings": {
-        "udp": true
-      },
-      "tag": "secondary-socks"
     }
   ],
   "log": {
@@ -1228,45 +1107,29 @@
       },
       "protocol": "vless",
       "settings": {
-        "address": "2a01:e5c0:7355::2",
+        "address": "188.114.99.0",
         "encryption": "none",
+        "flow": "",
         "id": "17f2196f-2055-4166-8bcf-694ead45eedc",
-        "port": 2098
+        "port": 8443
       },
       "streamSettings": {
-        "network": "xhttp",
-        "realitySettings": {
+        "network": "ws",
+        "security": "tls",
+        "sockopt": {
+          "dialMode": "Decoy222.auto.chatgpt.com"
+        },
+        "tlsSettings": {
           "allowInsecure": false,
           "fingerprint": "chrome",
-          "publicKey": "4hNe5INp9A9MnX1UHrjLwQpA6pL1V7M5EOHWOO63ATQ",
-          "serverName": "www.nazhumi.com"
+          "serverName": "maintained-remaining-revenues-baskets.trycloudflare.com"
         },
-        "security": "reality",
-        "sockopt": {
-          "dialerProxy": "proxy-proxy-1"
-        },
-        "xhttpSettings": {
-          "host": "",
-          "mode": "auto",
-          "path": "/"
+        "wsSettings": {
+          "host": "maintained-remaining-revenues-baskets.trycloudflare.com",
+          "path": "/vless-argo?ed=2560"
         }
       },
       "tag": "proxy"
-    },
-    {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
-      },
-      "protocol": "socks",
-      "settings": {
-        "address": "127.0.0.1",
-        "port": 10819
-      },
-      "streamSettings": {
-        "network": "tcp"
-      },
-      "tag": "proxy-proxy-1"
     },
     {
       "protocol": "freedom",
@@ -1282,10 +1145,6 @@
         "userLevel": 12
       },
       "tag": "dns-out"
-    },
-    {
-      "protocol": "freedom",
-      "tag": "exit-node"
     }
   ],
   "policy": {
@@ -1305,17 +1164,10 @@
       "statsOutboundDownlink": true
     }
   },
-  "remarks": "sv4",
+  "remarks": "4",
   "routing": {
     "domainStrategy": "AsIs",
     "rules": [
-      {
-        "inboundTag": [
-          "secondary-socks"
-        ],
-        "outboundTag": "exit-node",
-        "type": "field"
-      },
       {
         "inboundTag": [
           "tun"
@@ -1400,7 +1252,6 @@
   "stats": {}
 },
 {
-  "aetherCommand": "aether --bind 127.0.0.1:10819 --protocol masque --scan balanced --ip v4 --masque-sni app.hubspot.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.199.213:443 --quick-reconnect --upstream socks5://127.0.0.1:10822",
   "dns": {
     "disableFallbackIfMatch": true,
     "enableParallelQuery": false,
@@ -1556,15 +1407,6 @@
         "routeOnly": false
       },
       "tag": "tun"
-    },
-    {
-      "listen": "127.0.0.1",
-      "port": 10822,
-      "protocol": "mixed",
-      "settings": {
-        "udp": true
-      },
-      "tag": "secondary-socks"
     }
   ],
   "log": {
@@ -1578,45 +1420,29 @@
       },
       "protocol": "vless",
       "settings": {
-        "address": "2a01:e5c0:7355::2",
+        "address": "images.chesscomfiles.com",
         "encryption": "none",
+        "flow": "",
         "id": "17f2196f-2055-4166-8bcf-694ead45eedc",
-        "port": 2098
+        "port": 8443
       },
       "streamSettings": {
-        "network": "xhttp",
-        "realitySettings": {
+        "network": "ws",
+        "security": "tls",
+        "sockopt": {
+          "dialMode": "Decoy222.auto.images.chesscomfiles.com"
+        },
+        "tlsSettings": {
           "allowInsecure": false,
           "fingerprint": "chrome",
-          "publicKey": "4hNe5INp9A9MnX1UHrjLwQpA6pL1V7M5EOHWOO63ATQ",
-          "serverName": "www.nazhumi.com"
+          "serverName": "maintained-remaining-revenues-baskets.trycloudflare.com"
         },
-        "security": "reality",
-        "sockopt": {
-          "dialerProxy": "proxy-proxy-1"
-        },
-        "xhttpSettings": {
-          "host": "",
-          "mode": "auto",
-          "path": "/"
+        "wsSettings": {
+          "host": "maintained-remaining-revenues-baskets.trycloudflare.com",
+          "path": "/vless-argo?ed=2560"
         }
       },
       "tag": "proxy"
-    },
-    {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
-      },
-      "protocol": "socks",
-      "settings": {
-        "address": "127.0.0.1",
-        "port": 10819
-      },
-      "streamSettings": {
-        "network": "tcp"
-      },
-      "tag": "proxy-proxy-1"
     },
     {
       "protocol": "freedom",
@@ -1632,10 +1458,6 @@
         "userLevel": 12
       },
       "tag": "dns-out"
-    },
-    {
-      "protocol": "freedom",
-      "tag": "exit-node"
     }
   ],
   "policy": {
@@ -1655,17 +1477,10 @@
       "statsOutboundDownlink": true
     }
   },
-  "remarks": "sv5",
+  "remarks": "5",
   "routing": {
     "domainStrategy": "AsIs",
     "rules": [
-      {
-        "inboundTag": [
-          "secondary-socks"
-        ],
-        "outboundTag": "exit-node",
-        "type": "field"
-      },
       {
         "inboundTag": [
           "tun"
@@ -1750,7 +1565,6 @@
   "stats": {}
 },
 {
-  "aetherCommand": "aether --bind 127.0.0.1:10819 --protocol masque --scan balanced --ip v4 --masque-sni ilovepdf.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.198.176:443 --quick-reconnect --upstream socks5://127.0.0.1:10822",
   "dns": {
     "disableFallbackIfMatch": true,
     "enableParallelQuery": false,
@@ -1906,15 +1720,6 @@
         "routeOnly": false
       },
       "tag": "tun"
-    },
-    {
-      "listen": "127.0.0.1",
-      "port": 10822,
-      "protocol": "mixed",
-      "settings": {
-        "udp": true
-      },
-      "tag": "secondary-socks"
     }
   ],
   "log": {
@@ -1928,45 +1733,29 @@
       },
       "protocol": "vless",
       "settings": {
-        "address": "2a01:e5c0:7355::2",
+        "address": "grok.com",
         "encryption": "none",
+        "flow": "",
         "id": "17f2196f-2055-4166-8bcf-694ead45eedc",
-        "port": 2098
+        "port": 8443
       },
       "streamSettings": {
-        "network": "xhttp",
-        "realitySettings": {
+        "network": "ws",
+        "security": "tls",
+        "sockopt": {
+          "dialMode": "Decoy222.auto.grok.com"
+        },
+        "tlsSettings": {
           "allowInsecure": false,
           "fingerprint": "chrome",
-          "publicKey": "4hNe5INp9A9MnX1UHrjLwQpA6pL1V7M5EOHWOO63ATQ",
-          "serverName": "www.nazhumi.com"
+          "serverName": "maintained-remaining-revenues-baskets.trycloudflare.com"
         },
-        "security": "reality",
-        "sockopt": {
-          "dialerProxy": "proxy-proxy-1"
-        },
-        "xhttpSettings": {
-          "host": "",
-          "mode": "auto",
-          "path": "/"
+        "wsSettings": {
+          "host": "maintained-remaining-revenues-baskets.trycloudflare.com",
+          "path": "/vless-argo?ed=2560"
         }
       },
       "tag": "proxy"
-    },
-    {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
-      },
-      "protocol": "socks",
-      "settings": {
-        "address": "127.0.0.1",
-        "port": 10819
-      },
-      "streamSettings": {
-        "network": "tcp"
-      },
-      "tag": "proxy-proxy-1"
     },
     {
       "protocol": "freedom",
@@ -1982,10 +1771,6 @@
         "userLevel": 12
       },
       "tag": "dns-out"
-    },
-    {
-      "protocol": "freedom",
-      "tag": "exit-node"
     }
   ],
   "policy": {
@@ -2005,17 +1790,10 @@
       "statsOutboundDownlink": true
     }
   },
-  "remarks": "sv6",
+  "remarks": "6",
   "routing": {
     "domainStrategy": "AsIs",
     "rules": [
-      {
-        "inboundTag": [
-          "secondary-socks"
-        ],
-        "outboundTag": "exit-node",
-        "type": "field"
-      },
       {
         "inboundTag": [
           "tun"
@@ -2100,7 +1878,6 @@
   "stats": {}
 },
 {
-  "aetherCommand": "aether --bind 127.0.0.1:10819 --protocol masque --scan balanced --ip v4 --masque-sni grok.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.198.233:8095 --quick-reconnect --upstream socks5://127.0.0.1:10822",
   "dns": {
     "disableFallbackIfMatch": true,
     "enableParallelQuery": false,
@@ -2256,15 +2033,6 @@
         "routeOnly": false
       },
       "tag": "tun"
-    },
-    {
-      "listen": "127.0.0.1",
-      "port": 10822,
-      "protocol": "mixed",
-      "settings": {
-        "udp": true
-      },
-      "tag": "secondary-socks"
     }
   ],
   "log": {
@@ -2278,45 +2046,29 @@
       },
       "protocol": "vless",
       "settings": {
-        "address": "2a01:e5c0:7355::2",
+        "address": "chatgpt.com",
         "encryption": "none",
+        "flow": "",
         "id": "17f2196f-2055-4166-8bcf-694ead45eedc",
-        "port": 2098
+        "port": 8443
       },
       "streamSettings": {
-        "network": "xhttp",
-        "realitySettings": {
+        "network": "ws",
+        "security": "tls",
+        "sockopt": {
+          "dialMode": "Decoy222.auto.chatgpt.com"
+        },
+        "tlsSettings": {
           "allowInsecure": false,
           "fingerprint": "chrome",
-          "publicKey": "4hNe5INp9A9MnX1UHrjLwQpA6pL1V7M5EOHWOO63ATQ",
-          "serverName": "www.nazhumi.com"
+          "serverName": "maintained-remaining-revenues-baskets.trycloudflare.com"
         },
-        "security": "reality",
-        "sockopt": {
-          "dialerProxy": "proxy-proxy-1"
-        },
-        "xhttpSettings": {
-          "host": "",
-          "mode": "auto",
-          "path": "/"
+        "wsSettings": {
+          "host": "maintained-remaining-revenues-baskets.trycloudflare.com",
+          "path": "/vless-argo?ed=2560"
         }
       },
       "tag": "proxy"
-    },
-    {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
-      },
-      "protocol": "socks",
-      "settings": {
-        "address": "127.0.0.1",
-        "port": 10819
-      },
-      "streamSettings": {
-        "network": "tcp"
-      },
-      "tag": "proxy-proxy-1"
     },
     {
       "protocol": "freedom",
@@ -2332,10 +2084,6 @@
         "userLevel": 12
       },
       "tag": "dns-out"
-    },
-    {
-      "protocol": "freedom",
-      "tag": "exit-node"
     }
   ],
   "policy": {
@@ -2355,17 +2103,10 @@
       "statsOutboundDownlink": true
     }
   },
-  "remarks": "sv7",
+  "remarks": "7",
   "routing": {
     "domainStrategy": "AsIs",
     "rules": [
-      {
-        "inboundTag": [
-          "secondary-socks"
-        ],
-        "outboundTag": "exit-node",
-        "type": "field"
-      },
       {
         "inboundTag": [
           "tun"
